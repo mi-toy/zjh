@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>皇家炸金花 Pro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="orientation-lock">
+    <div class="lock-icon">📱</div>
+    <p>为了最佳体验<br>请将手机横屏</p>
+</div>
+
+<div id="gameStage">
+    <div id="gameTable" class="hidden">
+        <div class="table-felt">
+            <div class="table-logo">ROYAL CASINO</div>
+            <div class="pot-area">
+                <div class="pot-label">总奖池</div>
+                <div id="potText" class="pot-text">0</div>
+            </div>
+            <div id="readyArea" class="hidden">
+                <button id="btnReady" class="btn-action btn-ready" onclick="Game.toggleReady()">准备</button>
+            </div>
+            <div id="seatsArea"></div>
+        </div>
+    </div>
+</div>
+
+<div id="loginOverlay" class="overlay">
+    <div class="login-box animate__animated animate__zoomIn">
+        <h1 style="color:#d4af37;">♠ 皇家炸金花 ♠</h1>
+        <div class="login-form">
+            <input type="text" id="username" placeholder="账号" maxlength="12">
+            <input type="password" id="password" placeholder="密码" maxlength="20">
+            <div class="login-btns">
+                <button class="btn-gold" onclick="Game.doLogin()">登录</button>
+                <button class="btn-blue" onclick="Game.doRegister()">注册</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="action-bar hidden" id="actionBar">
+    <div class="bet-section">
+        <div class="quick-bets">
+            <button class="btn-quick" onclick="Game.setBet(1)">1</button>
+            <button class="btn-quick" onclick="Game.setBet(2)">2</button>
+            <button class="btn-quick" onclick="Game.setBet(5)">5</button>
+            <button class="btn-quick" onclick="Game.setBet(10)">10</button>
+        </div>
+        <div class="input-wrapper">
+            <input type="number" id="betInput" value="1" min="1" onchange="Game.validateInput()">
+            <button class="btn-x2" onclick="Game.doubleBet()">x2</button>
+            <button id="btnCall" class="btn-action btn-green" onclick="Game.doCall()" disabled>跟注</button>
+        </div>
+    </div>
+    <div class="func-section">
+        <div class="my-balance-ui">💰 <span id="myBalance">0</span></div>
+
+        <button id="btnLook" class="btn-action btn-gold" onclick="Game.lookCards()">看牌</button>
+        <button id="btnCompare" class="btn-action btn-warning" onclick="Game.startCompareMode()" disabled>比牌</button>
+        <button id="btnFold" class="btn-action btn-red" onclick="Game.doAction('fold')" disabled>弃牌</button>
+    </div>
+</div>
+
+<button id="btnAdminEntry" class="btn-admin-entry hidden" onclick="Game.openAdminPanel()">管理</button>
+
+<div id="adminPanel" class="admin-overlay hidden">
+    <div class="admin-box">
+        <div class="admin-header">
+            <h2>后台管理</h2>
+            <button class="btn-close" onclick="Game.closeAdminPanel()">×</button>
+        </div>
+        <div class="admin-content">
+            <table class="admin-table">
+                <thead><tr><th>ID</th><th>用户</th><th>筹码</th><th>操作</th></tr></thead>
+                <tbody id="userListBody"></tbody>
+            </table>
+        </div>
+        <div class="admin-footer"><button onclick="Game.refreshAdminList()">刷新</button></div>
+    </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
